@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Data Collection — Apply Now</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#172033;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0}.hero{background:linear-gradient(135deg,#102b46,#176b62);color:white;padding:42px 20px}
+.wrap{max-width:820px;margin:auto}.hero h1{margin:0 0 10px;font-size:clamp(28px,5vw,42px)}.hero p{max-width:650px;line-height:1.6;color:#e1f2ef}
+main{max-width:820px;margin:-18px auto 40px;padding:0 16px}.panel{background:white;border:1px solid #e3e9f1;border-radius:18px;padding:24px;margin-bottom:16px;box-shadow:0 10px 28px #1720330a}
+h2{font-size:19px;margin:0 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#344054}
+input,select,textarea{width:100%;border:1px solid #cfd8e3;border-radius:10px;padding:12px;font:inherit;background:#fff;color:#172033}
+.field{margin-bottom:14px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid #e4eaf1;border-radius:10px;font-size:14px}
+.check input{width:auto;margin-top:3px}.rate{background:#eef8f5;border:1px solid #cce9df;padding:16px;border-radius:12px;line-height:1.6}
+.rate strong{font-size:28px;color:#08765d}.muted{color:#667085;font-size:13px;line-height:1.5}
+button{width:100%;border:0;border-radius:11px;background:#08765d;color:white;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}#status{margin-top:12px;font-weight:600}.required{color:#c0392b}
+@media(max-width:600px){.grid,.checks{grid-template-columns:1fr}.panel{padding:18px}.hero{padding:34px 18px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>AI Data Collection Team</h1>
+<p>Apply to join our video-recording team. Share what you can record, your mobile details and your daily availability. Our team will contact you on WhatsApp.</p>
+</div></header>
+<main>
+<form id="applicationForm">
+<section class="panel">
+<h2>1. Personal information</h2>
+<div class="grid">
+<div class="field"><label>Full name <span class="required">*</span></label><input name="fullName" required maxlength="100" placeholder="Your full name"></div>
+<div class="field"><label>WhatsApp number <span class="required">*</span></label><input name="whatsapp" required placeholder="+92..." maxlength="20"></div>
+<div class="field"><label>Email address</label><input name="email" type="email" placeholder="name@example.com"></div>
+<div class="field"><label>City / Country <span class="required">*</span></label><input name="city" required placeholder="e.g. Lahore, Pakistan"></div>
+<div class="field"><label>Age</label><input name="age" type="number" min="18" max="100" placeholder="18+"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Mobile phone details</h2>
+<div class="grid">
+<div class="field"><label>Mobile brand</label><select name="mobileBrand"><option value="">Select brand</option><option>Apple iPhone</option><option>Samsung</option><option>Google Pixel</option><option>Xiaomi / Redmi</option><option>Oppo</option><option>Vivo</option><option>Infinix</option><option>Tecno</option><option>Other</option></select></div>
+<div class="field"><label>Exact mobile model <span class="required">*</span></label><input name="mobileModel" required placeholder="e.g. Google Pixel 8"></div>
+<div class="field"><label>Video quality</label><select name="videoQuality"><option value="">Select quality</option><option>720p</option><option>1080p (Full HD)</option><option>4K</option><option>Not sure</option></select></div>
+<div class="field"><label>Available storage</label><select name="storage"><option value="">Select storage</option><option>Less than 5 GB</option><option>5–10 GB</option><option>10–20 GB</option><option>More than 20 GB</option></select></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>3. What can you record?</h2>
+<p class="muted">Select all categories you can safely and legally record.</p>
+<div class="checks">
+<label class="check"><input type="checkbox" name="categories" value="Kitchen cooking / food preparation">Kitchen cooking / food preparation</label>
+<label class="check"><input type="checkbox" name="categories" value="Roads and traffic">Roads and traffic</label>
+<label class="check"><input type="checkbox" name="categories" value="Markets and shops">Markets and shops</label>
+<label class="check"><input type="checkbox" name="categories" value="Restaurants and street food">Restaurants and street food</label>
+<label class="check"><input type="checkbox" name="categories" value="Nature and outdoor scenes">Nature and outdoor scenes</label>
+<label class="check"><input type="checkbox" name="categories" value="Buildings and houses">Buildings and houses</label>
+<label class="check"><input type="checkbox" name="categories" value="Agriculture and farming">Agriculture and farming</label>
+<label class="check"><input type="checkbox" name="categories" value="Animals and birds">Animals and birds</label>
+<label class="check"><input type="checkbox" name="categories" value="Daily life activities">Daily life activities</label>
+<label class="check"><input type="checkbox" name="categories" value="Weather and rain">Weather and rain</label>
+<label class="check"><input type="checkbox" name="categories" value="Factories and workplaces">Factories and workplaces</label>
+<label class="check"><input type="checkbox" name="categories" value="Other">Other</label>
+</div>
+<div class="field" style="margin-top:14px"><label>Other video types / details</label><textarea name="otherVideos" rows="2" placeholder="Tell us about any other scenes you can record"></textarea></div>
+</section>
+
+<section class="panel">
+<h2>4. Availability and experience</h2>
+<div class="grid">
+<div class="field"><label>Can you work 5 hours daily? <span class="required">*</span></label><select name="dailyHours" required><option value="">Select</option><option value="5">Yes, 5 hours</option><option value="Less than 5">No, less than 5 hours</option></select></div>
+<div class="field"><label>Days available per week</label><select name="daysPerWeek"><option value="">Select</option><option>1–2 days</option><option>3–4 days</option><option>5 days</option><option>6 days</option><option>7 days</option></select></div>
+<div class="field"><label>How many videos can you record daily?</label><input name="videosPerDay" placeholder="e.g. 10"></div>
+<div class="field"><label>Recording experience</label><select name="experience"><option value="">Select</option><option>Beginner</option><option>Some experience</option><option>Experienced</option></select></div>
+</div>
+<div class="rate"><strong>$2 per hour</strong><br>Expected schedule: 5 hours per day. Payment is based on approved work and verified hours, subject to project instructions and final terms.</div>
+<label class="check" style="margin-top:14px"><input type="checkbox" name="rateAgreement" value="yes" required>I understand the stated rate of $2/hour and the expected 5-hour daily schedule.</label>
+</section>
+
+<section class="panel">
+<h2>5. Consent and submission</h2>
+<label class="check"><input type="checkbox" name="consent" value="yes" required>I agree that my application details and WhatsApp number may be used to review my application and contact me about this work. I will only record where permitted and will respect people's privacy.</label>
+<p class="muted">Your application will be sent to the recruitment WhatsApp contact. Do not submit passwords, ID numbers or sensitive personal information.</p>
+<button id="submitBtn" type="submit">Submit application</button>
+<div id="status" role="status" aria-live="polite"></div>
+</section>
+</form>
+</main>
+<script>
+const form = document.getElementById("applicationForm");
+const statusBox = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const fd = new FormData(form);
+  const data = Object.fromEntries(fd.entries());
+  data.categories = fd.getAll("categories");
+  data.rateAgreement = fd.get("rateAgreement") === "yes";
+  data.consent = fd.get("consent") === "yes";
+  data.mobileBrand = fd.get("mobileBrand") || "";
+  data.otherVideos = fd.get("otherVideos") || "";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting…";
+  statusBox.textContent = "";
+  try {
+    const response = await fetch("/api/applications", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Submission failed.");
+    statusBox.textContent = "Application submitted successfully. We will contact you on WhatsApp.";
+    statusBox.style.color = "#08765d";
+    form.reset();
+  } catch (error) {
+    statusBox.textContent = error.message;
+    statusBox.style.color = "#b42318";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit application";
+  }
+});
+</script>
+</body>
+  </html>
+  
