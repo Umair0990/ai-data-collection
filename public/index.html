@@ -1,437 +1,424 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AIVORA AI | AI Data Collection</title>
-<meta name="description" content="Join AI data collection projects. Record videos using your smartphone and apply online.">
+<meta name="description" content="Join AIVORA AI's smartphone video recording team and contribute to AI data collection projects.">
 
 <style>
 :root {
-  --bg:#080d1b;
-  --panel:#111a30;
-  --blue:#3984ff;
-  --purple:#9165ff;
-  --text:#f5f7ff;
-  --muted:#a5b1ca;
+  --bg:#080d1d;
+  --panel:#111a32;
+  --blue:#3987ff;
+  --purple:#8b5cf6;
+  --white:#f8faff;
+  --muted:#aab6d0;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;scroll-behavior:smooth}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6;
 }
 a{text-decoration:none;color:inherit}
-.container{max-width:1150px;margin:auto;padding:0 22px}
-nav{
- height:76px;display:flex;align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #ffffff12;
- position:relative;z-index:2;
+.container{width:min(1120px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,13,29,.92);backdrop-filter:blur(15px);
+  border-bottom:1px solid #25304b;
 }
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-size:24px;font-weight:900;letter-spacing:1px}
-.logo span{color:#63a4ff}
-nav .links{display:flex;gap:27px;color:#b8c5dd;font-size:14px}
-nav .links a:hover{color:#70aaff}
-.nav-btn,.primary-btn{
- display:inline-block;background:linear-gradient(110deg,#347dff,#8758ff);
- padding:13px 22px;border-radius:10px;font-weight:700;
- color:white;border:0;cursor:pointer;
+.logo span{color:#68a5ff}
+.navlinks{display:flex;gap:25px;font-size:14px;color:#c6d0e5}
+.navlinks a:hover{color:#72aaff}
+.btn{
+  display:inline-block;padding:13px 22px;border-radius:12px;
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+  color:white;font-weight:bold;border:0;cursor:pointer;
+  box-shadow:0 8px 25px #396dff35;
 }
+.btn:hover{transform:translateY(-2px)}
 .hero{
- padding:85px 0 75px;
- background:
- radial-gradient(ellipse at 80% 20%,#623cbd40,transparent 40%),
- radial-gradient(ellipse at 10% 70%,#1474ff30,transparent 45%),
- #080d1b;
+  padding:85px 0 75px;overflow:hidden;position:relative;
+  background:
+  radial-gradient(ellipse at 80% 35%,#5735a955,transparent 40%),
+  radial-gradient(ellipse at 10% 20%,#1264c955,transparent 40%),
+  #080d1d;
 }
-.hero-grid{
- display:grid;grid-template-columns:1.15fr .85fr;
- gap:55px;align-items:center;
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{
+  color:#82b6ff;font-size:13px;font-weight:bold;
+  letter-spacing:2px;text-transform:uppercase;
 }
-.tag{
- display:inline-block;padding:9px 14px;
- border:1px solid #638dff55;border-radius:30px;
- color:#8dbbff;font-size:13px;background:#367bff12;
-}
-h1{
- font-size:clamp(40px,6vw,65px);
- line-height:1.08;letter-spacing:-2px;margin:23px 0;
-}
+h1{font-size:clamp(42px,6vw,68px);line-height:1.08;margin:18px 0}
 .gradient{
- background:linear-gradient(100deg,#55a5ff,#a17aff);
- -webkit-background-clip:text;background-clip:text;color:transparent;
+  background:linear-gradient(90deg,#69b5ff,#a98aff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:570px}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.secondary-btn{
- border:1px solid #ffffff30;padding:13px 22px;
- border-radius:10px;color:white;
+.hero p{color:var(--muted);font-size:17px;max-width:570px}
+.hero-art{
+  min-height:330px;border:1px solid #5267a455;border-radius:30px;
+  background:linear-gradient(145deg,#172a50,#171b3b 60%,#35205a);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 25px 80px #0008;
 }
-.visual{
- min-height:340px;border:1px solid #ffffff18;
- border-radius:25px;background:linear-gradient(145deg,#17284a,#17132f);
- display:flex;align-items:center;justify-content:center;
- position:relative;overflow:hidden;
+.orb{
+  width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b5dfff,#397aff 45%,#6939ce 75%);
+  box-shadow:0 0 70px #548cff99;
+  animation:float 4s ease-in-out infinite;
 }
-.visual:before{
- content:"";position:absolute;width:240px;height:240px;
- background:#387bff55;filter:blur(65px);border-radius:50%;
+.orb:after{
+  content:"AI";position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);font-size:55px;font-weight:900;
+  color:white;text-shadow:0 4px 20px #173b8d;
 }
-.ai-icon{
- position:relative;text-align:center;
- font-size:90px;font-weight:900;color:#9ac8ff;
- text-shadow:0 0 35px #468bff;
+@keyframes float{50%{transform:translateY(-16px) scale(1.04)}}
+.art-tag{
+  position:absolute;background:#111b35dd;border:1px solid #6178aa66;
+  border-radius:12px;padding:10px 14px;font-size:13px;
 }
-.ai-icon small{display:block;font-size:14px;letter-spacing:5px;color:white}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:14px;margin-top:22px;
-}
+.tag1{top:35px;left:25px}.tag2{right:20px;bottom:45px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .stat{
- background:#ffffff08;border:1px solid #ffffff15;
- border-radius:14px;padding:17px;text-align:center;
+  background:#111b32;border:1px solid #26395d;
+  border-radius:12px;padding:12px 16px;color:#dce8ff;font-size:13px;
 }
-.stat strong{display:block;font-size:22px;color:#80b5ff}
-.stat span{font-size:12px;color:var(--muted)}
-.ad{
- margin:28px auto;padding:22px;text-align:center;
- border:1px dashed #52658b;border-radius:14px;
- background:#ffffff05;color:#8495b5;
- font-size:13px;
-}
-section.content-section{padding:65px 0}
-.section-title{text-align:center;font-size:32px;margin-bottom:12px}
-.section-sub{text-align:center;color:var(--muted);line-height:1.7;margin-bottom:35px}
-.cards{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
-}
+section{padding:72px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:34px;margin:8px 0}
+.section-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{
- background:linear-gradient(145deg,#121e37,#10172a);
- border:1px solid #ffffff13;border-radius:18px;padding:25px;
+  background:linear-gradient(145deg,#141f3b,#10172c);
+  border:1px solid #2a3b60;border-radius:20px;padding:25px;
+  transition:.25s;
 }
-.card .icon{font-size:30px;margin-bottom:15px}
-.card h3{margin:0 0 12px;font-size:18px}
-.card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
-.application{
- background:radial-gradient(ellipse at top,#263b7135,transparent 55%);
- padding:65px 0;
+.card:hover{transform:translateY(-6px);border-color:#638fff}
+.card-icon{font-size:34px}
+.card h3{margin:12px 0 7px}
+.card p{color:var(--muted);font-size:14px;margin:0}
+.promo{
+  padding:38px;border-radius:25px;
+  background:linear-gradient(110deg,#174e9c,#5435a5 65%,#772f9e);
+  border:1px solid #8eb8ff55;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:25px;overflow:hidden;
 }
+.promo h2{font-size:30px;margin:0 0 8px}
+.promo p{color:#e1eaff;margin:0}
+.promo .btn{background:white;color:#173b78;box-shadow:none}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step-no{
+  color:#8bb7ff;font-size:34px;font-weight:900;
+}
+.requirements{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .form-wrap{
- max-width:850px;margin:auto;
- background:#111a30;border:1px solid #ffffff1a;
- padding:30px;border-radius:22px;
- box-shadow:0 20px 80px #0007;
+  max-width:850px;margin:auto;padding:30px;
+  background:linear-gradient(145deg,#141f3b,#10172c);
+  border:1px solid #34466d;border-radius:22px;
 }
-.form-heading{text-align:center;margin-bottom:30px}
-.form-heading h2{font-size:30px;margin:0 0 10px}
-.form-heading p{color:var(--muted);font-size:14px}
-.panel{
- padding:23px;margin-bottom:17px;
- background:#ffffff05;border:1px solid #ffffff12;
- border-radius:15px;
+.form-wrap h2{text-align:center;font-size:32px;margin:0}
+.form-intro{text-align:center;color:var(--muted);margin-bottom:28px}
+.form-section{
+  border-top:1px solid #2a395a;padding-top:22px;margin-top:22px;
 }
-.panel h3{font-size:18px;margin:0 0 20px;color:#a9caff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{margin-bottom:15px}
-label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#dce6fa}
-.required{color:#ff7777}
+.form-section h3{color:#91baff;margin:0 0 16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field label{display:block;font-size:13px;margin-bottom:6px;color:#dbe5fa}
 input,select,textarea{
- width:100%;padding:13px;border-radius:9px;
- border:1px solid #ffffff20;background:#0b1427;
- color:white;font:inherit;outline:none;
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid #35476c;background:#0b142a;color:white;
+  font-size:14px;outline:none;
 }
-input:focus,select:focus,textarea:focus{border-color:#558fff}
-select option{background:#111a30}
+input:focus,select:focus,textarea:focus{border-color:#6e9eff}
+select option{background:#111a32}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.check{
- display:flex;align-items:flex-start;gap:10px;
- border:1px solid #ffffff12;border-radius:9px;
- padding:11px;color:#d2dcef;font-size:13px;
+.checks label,.agree{
+  display:flex;gap:9px;align-items:flex-start;
+  font-size:14px;color:#d4def2;
 }
-.check input{width:auto;margin:2px 0 0;accent-color:#558fff}
-.muted{font-size:13px;color:var(--muted);line-height:1.6}
+.checks input,.agree input{width:auto;margin-top:4px}
 .rate{
- background:linear-gradient(110deg,#193d70,#34245e);
- border:1px solid #659bff55;border-radius:13px;
- padding:19px;line-height:1.7;color:#dbe7ff;
+  padding:18px;border-radius:14px;
+  background:#172c50;border:1px solid #456ba6;margin:18px 0;
 }
-.rate strong{font-size:29px;color:#8dc0ff}
-.submit-btn{
- width:100%;padding:17px;border:0;border-radius:11px;
- background:linear-gradient(100deg,#347dff,#9160ff);
- color:white;font-size:16px;font-weight:800;cursor:pointer;
+.rate strong{font-size:26px;color:#9cc6ff}
+.small{font-size:12px;color:#aab6d0}
+.submit{width:100%;font-size:16px;margin-top:20px}
+.faq{max-width:850px;margin:auto}
+details{
+  background:#121d36;border:1px solid #293b60;
+  border-radius:12px;padding:17px;margin:10px 0;
 }
-.submit-btn:hover{filter:brightness(1.15)}
-#status{margin-top:15px;text-align:center;color:#91bcff}
+summary{cursor:pointer;font-weight:bold}
+details p{color:var(--muted);font-size:14px}
 footer{
- border-top:1px solid #ffffff15;padding:35px 0;
- color:var(--muted);font-size:13px;text-align:center;
+  border-top:1px solid #263451;padding:35px 0;
+  text-align:center;color:#9eacc6;
 }
-footer .logo{margin-bottom:12px;color:white}
+footer .logo{margin-bottom:8px;color:white}
+footer p{font-size:13px}
 @media(max-width:750px){
- nav .links{display:none}
- .hero{padding:55px 0}
- .hero-grid{grid-template-columns:1fr;gap:30px}
- .visual{min-height:230px}
- .cards{grid-template-columns:1fr}
- .stats{gap:8px}
- .stat{padding:12px 5px}
- .stat strong{font-size:18px}
- .form-wrap{padding:17px}
- .grid,.checks{grid-template-columns:1fr}
- .panel{padding:17px}
- .section-title{font-size:26px}
+  .navlinks{display:none}
+  .hero{padding:60px 0}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{min-height:250px}
+  .cards,.steps,.requirements{grid-template-columns:1fr}
+  .promo{display:block;padding:27px}
+  .promo .btn{margin-top:18px}
+  .fields{grid-template-columns:1fr}
+  .form-wrap{padding:20px 15px}
+  .checks{grid-template-columns:1fr}
+  section{padding:55px 0}
 }
 </style>
 </head>
 
 <body>
-
-<nav class="container">
- <a href="#" class="logo">AI<span>VORA</span> AI</a>
- <div class="links">
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#how">How It Works</a>
-  <a href="#application">Apply Now</a>
- </div>
- <a href="#application" class="nav-btn">Get Started</a>
-</nav>
-
-<header class="hero" id="home">
- <div class="container hero-grid">
-  <div>
-   <span class="tag">✦ AI DATA COLLECTION OPPORTUNITY</span>
-   <h1>Be Part of the<br><span class="gradient">AI Revolution.</span></h1>
-   <p>
-    Join our video-recording team. Use your smartphone
-    to capture everyday scenes and contribute to AI data
-    collection projects.
-   </p>
-   <div class="hero-actions">
-    <a href="#application" class="primary-btn">Apply Now →</a>
-    <a href="#how" class="secondary-btn">Explore More</a>
-   </div>
-   <div class="stats">
-    <div class="stat"><strong>Mobile</strong><span>Based Tasks</span></div>
-    <div class="stat"><strong>Flexible</strong><span>Availability</span></div>
-    <div class="stat"><strong>$2/hr</strong><span>Stated Rate*</span></div>
-   </div>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">AI<span>VORA</span> AI</a>
+    <nav class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#how">How It Works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#apply">Apply Now</a>
   </div>
-  <div class="visual">
-   <div class="ai-icon">✧<small>AIVORA AI</small></div>
-  </div>
- </div>
 </header>
 
-<div class="container">
- <div class="ad">
-  ADVERTISEMENT SPACE · 728 × 90
- </div>
-</div>
-
-<section class="content-section" id="about">
- <div class="container">
-  <h2 class="section-title">Explore the World of AI</h2>
-  <p class="section-sub">
-   Simple smartphone-based video recording tasks for AI data projects.
-  </p>
-  <div class="cards">
-   <div class="card">
-    <div class="icon">📱</div>
-    <h3>Use Your Smartphone</h3>
-    <p>Record videos using your own compatible mobile device.</p>
-   </div>
-   <div class="card">
-    <div class="icon">🎥</div>
-    <h3>Capture Real Scenes</h3>
-    <p>Record everyday environments according to project instructions.</p>
-   </div>
-   <div class="card">
-    <div class="icon">🌐</div>
-    <h3>Contribute to AI</h3>
-    <p>Help AI projects learn from real-world visual information.</p>
-   </div>
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">✦ AI Data Collection Opportunity</div>
+      <h1>Be Part of the<br><span class="gradient">AI Revolution.</span></h1>
+      <p>Join our video-recording team. Use your smartphone to capture everyday scenes and contribute to AI data collection projects.</p>
+      <a class="btn" href="#apply">Apply Now →</a>
+      <div class="stats">
+        <div class="stat">📱 Mobile Based Tasks</div>
+        <div class="stat">🕒 Flexible Availability</div>
+        <div class="stat">💎 $2/hr Stated Rate*</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="orb"></div>
+      <div class="art-tag tag1">✦ Artificial Intelligence</div>
+      <div class="art-tag tag2">🎥 Real-World Video Data</div>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="content-section" id="how">
- <div class="container">
-  <h2 class="section-title">How It Works</h2>
-  <p class="section-sub">Three simple steps to submit your application.</p>
-  <div class="cards">
-   <div class="card">
-    <div class="icon">01 ✦</div>
-    <h3>Submit Your Details</h3>
-    <p>Complete the application form with your contact and phone information.</p>
-   </div>
-   <div class="card">
-    <div class="icon">02 ✦</div>
-    <h3>Application Review</h3>
-    <p>Our recruitment team will review your submitted information.</p>
-   </div>
-   <div class="card">
-    <div class="icon">03 ✦</div>
-    <h3>Get Contacted</h3>
-    <p>Receive further instructions if selected for a project.</p>
-   </div>
+<section id="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Discover AIVORA AI</div>
+      <h2>Explore the World of <span class="gradient">AI</span></h2>
+      <p>Simple smartphone-based video recording tasks for AI data projects.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="card-icon">📱</div><h3>Use Your Smartphone</h3><p>Record videos using your own compatible mobile device.</p></div>
+      <div class="card"><div class="card-icon">🎥</div><h3>Capture Real Scenes</h3><p>Record everyday environments according to project instructions.</p></div>
+      <div class="card"><div class="card-icon">🌐</div><h3>Contribute to AI</h3><p>Help AI projects learn from real-world visual information.</p></div>
+    </div>
   </div>
- </div>
 </section>
 
-<div class="container">
- <div class="ad">ADVERTISEMENT SPACE · PROMOTIONAL BANNER</div>
-</div>
-
-<section class="content-section">
- <div class="container">
-  <h2 class="section-title">Requirements</h2>
-  <p class="section-sub">What you need before applying.</p>
-  <div class="cards">
-   <div class="card"><div class="icon">📲</div><h3>Smartphone</h3><p>Android or iPhone with suitable video recording capability.</p></div>
-   <div class="card"><div class="icon">📶</div><h3>Internet</h3><p>A reliable internet connection for project communication.</p></div>
-   <div class="card"><div class="icon">⏱️</div><h3>Availability</h3><p>Expected availability of five hours per day.</p></div>
+<section>
+  <div class="container">
+    <div class="promo">
+      <div>
+        <div class="eyebrow" style="color:#d6e6ff">YOUR OPPORTUNITY STARTS HERE</div>
+        <h2>Turn Your Smartphone Into a Creative Tool.</h2>
+        <p>Apply to join our video-recording team today.</p>
+      </div>
+      <a class="btn" href="#apply">Get Started →</a>
+    </div>
   </div>
- </div>
 </section>
 
-<section class="application" id="application">
- <div class="container">
-  <div class="form-wrap">
-   <div class="form-heading">
-    <span class="tag">AIVORA AI · APPLICATION PORTAL</span>
-    <h2>Join Our AI Team</h2>
-    <p>Complete all required fields to submit your application.</p>
-   </div>
-
-   <form id="applicationForm">
-
-    <section class="panel">
-     <h3>01 · Personal Information</h3>
-     <div class="grid">
-      <div class="field"><label>Full Name <span class="required">*</span></label><input name="fullName" required maxlength="100" placeholder="Your full name"></div>
-      <div class="field"><label>WhatsApp Number <span class="required">*</span></label><input name="whatsapp" required maxlength="20" placeholder="+92..."></div>
-      <div class="field"><label>Email Address</label><input name="email" type="email" placeholder="name@example.com"></div>
-      <div class="field"><label>City / Country <span class="required">*</span></label><input name="city" required placeholder="e.g. Lahore, Pakistan"></div>
-      <div class="field"><label>Age</label><input name="age" type="number" min="18" max="100" placeholder="18+"></div>
-     </div>
-    </section>
-
-    <section class="panel">
-     <h3>02 · Mobile Phone Details</h3>
-     <div class="grid">
-      <div class="field"><label>Mobile Brand</label><select name="mobileBrand"><option value="">Select brand</option><option>Apple iPhone</option><option>Samsung</option><option>Google Pixel</option><option>Xiaomi / Redmi</option><option>Oppo</option><option>Vivo</option><option>Infinix</option><option>Tecno</option><option>Other</option></select></div>
-      <div class="field"><label>Exact Mobile Model <span class="required">*</span></label><input name="mobileModel" required placeholder="e.g. Google Pixel 8"></div>
-      <div class="field"><label>Video Quality</label><select name="videoQuality"><option value="">Select quality</option><option>720p</option><option>1080p (Full HD)</option><option>4K</option><option>Not sure</option></select></div>
-      <div class="field"><label>Available Storage</label><select name="storage"><option value="">Select storage</option><option>Less than 5 GB</option><option>5–10 GB</option><option>10–20 GB</option><option>More than 20 GB</option></select></div>
-     </div>
-    </section>
-
-    <section class="panel">
-     <h3>03 · Video Recording Categories</h3>
-     <p class="muted">Select all categories you can safely and legally record.</p>
-     <div class="checks">
-      <label class="check"><input type="checkbox" name="categories" value="Kitchen cooking / food preparation">Kitchen cooking / food preparation</label>
-      <label class="check"><input type="checkbox" name="categories" value="Roads and traffic">Roads and traffic</label>
-      <label class="check"><input type="checkbox" name="categories" value="Markets and shops">Markets and shops</label>
-      <label class="check"><input type="checkbox" name="categories" value="Restaurants and street food">Restaurants and street food</label>
-      <label class="check"><input type="checkbox" name="categories" value="Nature and outdoor scenes">Nature and outdoor scenes</label>
-      <label class="check"><input type="checkbox" name="categories" value="Buildings and houses">Buildings and houses</label>
-      <label class="check"><input type="checkbox" name="categories" value="Agriculture and farming">Agriculture and farming</label>
-      <label class="check"><input type="checkbox" name="categories" value="Animals and birds">Animals and birds</label>
-      <label class="check"><input type="checkbox" name="categories" value="Daily life activities">Daily life activities</label>
-      <label class="check"><input type="checkbox" name="categories" value="Weather and rain">Weather and rain</label>
-      <label class="check"><input type="checkbox" name="categories" value="Factories and workplaces">Factories and workplaces</label>
-      <label class="check"><input type="checkbox" name="categories" value="Other">Other</label>
-     </div>
-     <div class="field" style="margin-top:15px"><label>Other Video Types / Details</label><textarea name="otherVideos" rows="3" placeholder="Tell us about other scenes you can record"></textarea></div>
-    </section>
-
-    <section class="panel">
-     <h3>04 · Availability & Experience</h3>
-     <div class="grid">
-      <div class="field"><label>Can You Work 5 Hours Daily? <span class="required">*</span></label><select name="dailyHours" required><option value="">Select</option><option value="5">Yes, 5 hours</option><option value="Less than 5">No, less than 5 hours</option></select></div>
-      <div class="field"><label>Days Available Per Week</label><select name="daysPerWeek"><option value="">Select</option><option>1–2 days</option><option>3–4 days</option><option>5 days</option><option>6 days</option><option>7 days</option></select></div>
-      <div class="field"><label>Videos Per Day</label><input name="videosPerDay" placeholder="e.g. 10"></div>
-      <div class="field"><label>Recording Experience</label><select name="experience"><option value="">Select</option><option>Beginner</option><option>Some experience</option><option>Experienced</option></select></div>
-     </div>
-     <div class="rate">
-      <strong>$2 per hour</strong><br>
-      Expected schedule: 5 hours per day. Payment is based on approved work and verified hours, subject to project instructions and final terms.
-     </div>
-     <label class="check" style="margin-top:15px"><input type="checkbox" name="rateAgreement" value="yes" required>I understand the stated rate of $2/hour and the expected 5-hour daily schedule.</label>
-    </section>
-
-    <section class="panel">
-     <h3>05 · Consent & Submission</h3>
-     <label class="check"><input type="checkbox" name="consent" value="yes" required>I agree that my application details and WhatsApp number may be used to review my application and contact me about this work. I will only record where permitted and will respect people's privacy.</label>
-     <p class="muted">Do not submit passwords, ID numbers or sensitive personal information.</p>
-     <button class="submit-btn" id="submitBtn" type="submit">Send Application on WhatsApp →</button>
-     <div id="status" role="status" aria-live="polite"></div>
-    </section>
-   </form>
+<section id="how">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Easy Application Process</div>
+      <h2>How It Works</h2>
+      <p>Three simple steps to submit your application.</p>
+    </div>
+    <div class="steps">
+      <div class="card"><div class="step-no">01 ✦</div><h3>Submit Your Details</h3><p>Complete the application form with your contact and phone information.</p></div>
+      <div class="card"><div class="step-no">02 ✦</div><h3>Application Review</h3><p>Our recruitment team will review your submitted information.</p></div>
+      <div class="card"><div class="step-no">03 ✦</div><h3>Get Contacted</h3><p>Receive further instructions if selected for a project.</p></div>
+    </div>
   </div>
- </div>
 </section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Before You Apply</div>
+      <h2>Requirements</h2>
+      <p>What you need before applying.</p>
+    </div>
+    <div class="requirements">
+      <div class="card"><div class="card-icon">📲</div><h3>Smartphone</h3><p>Android or iPhone with suitable video recording capability.</p></div>
+      <div class="card"><div class="card-icon">📶</div><h3>Internet</h3><p>A reliable internet connection for project communication.</p></div>
+      <div class="card"><div class="card-icon">⏱️</div><h3>Availability</h3><p>Expected availability of five hours per day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="container">
+    <div class="form-wrap">
+      <div class="eyebrow" style="text-align:center">AIVORA AI · APPLICATION PORTAL</div>
+      <h2>Join Our <span class="gradient">AI Team</span></h2>
+      <p class="form-intro">Complete all required fields to submit your application.</p>
+
+      <form id="applicationForm">
+        <div class="form-section">
+          <h3>01 · Personal Information</h3>
+          <div class="fields">
+            <div class="field"><label>Full Name *</label><input name="fullName" placeholder="Your full name" required></div>
+            <div class="field"><label>WhatsApp Number *</label><input name="whatsapp" placeholder="+92..." required></div>
+            <div class="field"><label>Email Address</label><input name="email" type="email" placeholder="name@example.com"></div>
+            <div class="field"><label>City / Country *</label><input name="city" placeholder="e.g. Lahore, Pakistan" required></div>
+            <div class="field"><label>Age</label><input name="age" type="number" min="18" placeholder="18+"></div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>02 · Mobile Phone Details</h3>
+          <div class="fields">
+            <div class="field"><label>Mobile Brand</label>
+              <select name="brand"><option value="">Select brand</option><option>Apple</option><option>Samsung</option><option>Google Pixel</option><option>OnePlus</option><option>Xiaomi</option><option>Oppo</option><option>Vivo</option><option>Other</option></select>
+            </div>
+            <div class="field"><label>Exact Mobile Model *</label><input name="model" placeholder="e.g. Google Pixel 8" required></div>
+            <div class="field"><label>Video Quality</label>
+              <select name="quality"><option value="">Select quality</option><option>720p</option><option>1080p</option><option>4K</option><option>Not sure</option></select>
+            </div>
+            <div class="field"><label>Available Storage</label>
+              <select name="storage"><option value="">Select storage</option><option>Less than 10 GB</option><option>10–30 GB</option><option>30–64 GB</option><option>64–128 GB</option><option>More than 128 GB</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>03 · Video Recording Categories</h3>
+          <p class="small">Select all categories you can safely and legally record.</p>
+          <div class="checks">
+            <label><input type="checkbox" name="category" value="Kitchen cooking / food preparation">Kitchen cooking / food preparation</label>
+            <label><input type="checkbox" name="category" value="Roads and traffic">Roads and traffic</label>
+            <label><input type="checkbox" name="category" value="Markets and shops">Markets and shops</label>
+            <label><input type="checkbox" name="category" value="Restaurants and street food">Restaurants and street food</label>
+            <label><input type="checkbox" name="category" value="Nature and outdoor scenes">Nature and outdoor scenes</label>
+            <label><input type="checkbox" name="category" value="Buildings and houses">Buildings and houses</label>
+            <label><input type="checkbox" name="category" value="Agriculture and farming">Agriculture and farming</label>
+            <label><input type="checkbox" name="category" value="Animals and birds">Animals and birds</label>
+            <label><input type="checkbox" name="category" value="Daily life activities">Daily life activities</label>
+            <label><input type="checkbox" name="category" value="Weather and rain">Weather and rain</label>
+            <label><input type="checkbox" name="category" value="Factories and workplaces">Factories and workplaces</label>
+            <label><input type="checkbox" name="category" value="Other">Other</label>
+          </div>
+          <div class="field" style="margin-top:15px"><label>Other Video Types / Details</label><textarea name="other" rows="3" placeholder="Tell us more (optional)"></textarea></div>
+        </div>
+
+        <div class="form-section">
+          <h3>04 · Availability & Experience</h3>
+          <div class="fields">
+            <div class="field"><label>Can You Work 5 Hours Daily? *</label><select name="daily" required><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+            <div class="field"><label>Days Available Per Week</label><select name="days"><option value="">Select</option><option>1–2 days</option><option>3–4 days</option><option>5 days</option><option>6 days</option><option>7 days</option></select></div>
+            <div class="field"><label>Videos Per Day</label><input name="videos" type="number" placeholder="e.g. 10"></div>
+            <div class="field"><label>Recording Experience</label><select name="experience"><option value="">Select</option><option>Beginner</option><option>Some experience</option><option>Experienced</option></select></div>
+          </div>
+          <div class="rate">
+            <strong>$2 per hour</strong>
+            <p class="small">Expected schedule: 5 hours per day. Payment is based on approved work and verified hours, subject to project instructions and final terms.</p>
+            <label class="agree"><input type="checkbox" name="rateAgreement" required><span>I understand the stated rate of $2/hour and the expected 5-hour daily schedule.</span></label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>05 · Consent & Submission</h3>
+          <label class="agree"><input type="checkbox" name="consent" required><span>I agree that my application details and WhatsApp number may be used to review my application and contact me about this work. I will only record where permitted and will respect people's privacy.</span></label>
+          <p class="small">Do not submit passwords, ID numbers or sensitive personal information.</p>
+          <button class="btn submit" type="submit">Send Application on WhatsApp →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Need More Information?</div>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>What do I need to apply?</summary><p>You need a smartphone with suitable video recording capability and a reliable internet connection.</p></details>
+      <details><summary>How do I submit my application?</summary><p>Complete the application form and submit it through WhatsApp.</p></details>
+      <details><summary>Is the work fully remote?</summary><p>Video recording tasks are performed using your own smartphone. Follow the project instructions for each task.</p></details>
+      <details><summary>Is selection guaranteed?</summary><p>No. Applications are reviewed, and further instructions are shared with selected applicants.</p></details>
+      <details><summary>How is payment calculated?</summary><p>The stated rate is $2 per hour. Payment depends on approved work, verified hours and final project terms.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
- <div class="container">
-  <div class="logo">AI<span style="color:#70aaff">VORA</span> AI</div>
-  <p>Building a smarter future through AI data projects.</p>
-  <p>© 2026 AIVORA AI. All Rights Reserved.</p>
- </div>
+  <div class="container">
+    <div class="logo">AI<span style="color:#68a5ff">VORA</span> AI</div>
+    <p>Building a smarter future through AI data projects.</p>
+    <p>© 2026 AIVORA AI. All Rights Reserved.</p>
+  </div>
 </footer>
 
 <script>
-const form = document.getElementById("applicationForm");
-const statusBox = document.getElementById("status");
-const submitBtn = document.getElementById("submitBtn");
+document.getElementById("applicationForm").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-form.addEventListener("submit",function(event){
- event.preventDefault();
+  const f = e.currentTarget;
+  const data = new FormData(f);
+  const categories = data.getAll("category");
 
- const fd = new FormData(form);
- const data = Object.fromEntries(fd.entries());
- const categories = fd.getAll("categories");
+  const message = [
+    "AIVORA AI - NEW APPLICATION",
+    "",
+    "PERSONAL INFORMATION",
+    "Full Name: " + (data.get("fullName") || ""),
+    "WhatsApp: " + (data.get("whatsapp") || ""),
+    "Email: " + (data.get("email") || ""),
+    "City/Country: " + (data.get("city") || ""),
+    "Age: " + (data.get("age") || ""),
+    "",
+    "MOBILE DETAILS",
+    "Brand: " + (data.get("brand") || ""),
+    "Model: " + (data.get("model") || ""),
+    "Video Quality: " + (data.get("quality") || ""),
+    "Storage: " + (data.get("storage") || ""),
+    "",
+    "VIDEO CATEGORIES",
+    categories.length ? categories.join(", ") : "Not selected",
+    "Other Details: " + (data.get("other") || ""),
+    "",
+    "AVAILABILITY & EXPERIENCE",
+    "5 Hours Daily: " + (data.get("daily") || ""),
+    "Days Per Week: " + (data.get("days") || ""),
+    "Videos Per Day: " + (data.get("videos") || ""),
+    "Experience: " + (data.get("experience") || ""),
+    "Rate Agreement: Yes",
+    "Consent: Yes"
+  ].join("\n");
 
- const message = [
-  "NEW AIVORA AI DATA COLLECTION APPLICATION",
-  "",
-  "Name: "+data.fullName,
-  "WhatsApp: "+data.whatsapp,
-  "Email: "+(data.email||"Not provided"),
-  "City/Country: "+data.city,
-  "Age: "+(data.age||"Not provided"),
-  "",
-  "Mobile Brand: "+(data.mobileBrand||"Not provided"),
-  "Mobile Model: "+data.mobileModel,
-  "Video Quality: "+(data.videoQuality||"Not specified"),
-  "Storage: "+(data.storage||"Not specified"),
-  "",
-  "Video Categories: "+(categories.join(", ")||"Not specified"),
-  "Other Videos: "+(data.otherVideos||"None"),
-  "",
-  "Daily Availability: "+data.dailyHours+" hours",
-  "Days Per Week: "+(data.daysPerWeek||"Not specified"),
-  "Videos Per Day: "+(data.videosPerDay||"Not specified"),
-  "Experience: "+(data.experience||"Not specified"),
-  "Agreed to $2/hour: "+(fd.get("rateAgreement")?"Yes":"No"),
-  "Consent: "+(fd.get("consent")?"Yes":"No")
- ].join("\n");
-
- const whatsappURL="https://wa.me/923028886048?text="+encodeURIComponent(message);
-
- statusBox.textContent="Opening WhatsApp...";
- submitBtn.disabled=true;
-
- window.location.href=whatsappURL;
-
- setTimeout(()=>{submitBtn.disabled=false;},3000);
+  const url = "https://wa.me/923028886048?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
 });
 </script>
-
 </body>
-  </html>
-  
+</html>
