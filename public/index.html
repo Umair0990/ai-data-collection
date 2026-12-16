@@ -85,7 +85,7 @@ button:disabled{opacity:.6;cursor:wait}#status{margin-top:12px;font-weight:600}.
 <h2>5. Consent and submission</h2>
 <label class="check"><input type="checkbox" name="consent" value="yes" required>I agree that my application details and WhatsApp number may be used to review my application and contact me about this work. I will only record where permitted and will respect people's privacy.</label>
 <p class="muted">Your application will be sent to the recruitment WhatsApp contact. Do not submit passwords, ID numbers or sensitive personal information.</p>
-<button id="submitBtn" type="submit">Submit application</button>
+<button id="submitBtn" type="submit">Send Application on WhatsApp</button>
 <div id="status" role="status" aria-live="polite"></div>
 </section>
 </form>
@@ -93,38 +93,49 @@ button:disabled{opacity:.6;cursor:wait}#status{margin-top:12px;font-weight:600}.
 <script>
 const form = document.getElementById("applicationForm");
 const statusBox = document.getElementById("status");
-const submitBtn = document.getElementById("submitBtn");
-form.addEventListener("submit", async (event) => {
+
+form.addEventListener("submit", function(event) {
   event.preventDefault();
+
   const fd = new FormData(form);
   const data = Object.fromEntries(fd.entries());
-  data.categories = fd.getAll("categories");
-  data.rateAgreement = fd.get("rateAgreement") === "yes";
-  data.consent = fd.get("consent") === "yes";
-  data.mobileBrand = fd.get("mobileBrand") || "";
-  data.otherVideos = fd.get("otherVideos") || "";
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Submitting…";
-  statusBox.textContent = "";
-  try {
-    const response = await fetch("/api/applications", {
-      method: "POST", headers: {"Content-Type":"application/json"},
-      body: JSON.stringify(data)
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Submission failed.");
-    statusBox.textContent = "Application submitted successfully. We will contact you on WhatsApp.";
-    statusBox.style.color = "#08765d";
-    form.reset();
-  } catch (error) {
-    statusBox.textContent = error.message;
-    statusBox.style.color = "#b42318";
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Submit application";
-  }
+
+  const categories = fd.getAll("categories");
+
+  const message = [
+    "NEW AI DATA COLLECTION APPLICATION",
+    "",
+    "Name: " + data.fullName,
+    "WhatsApp: " + data.whatsapp,
+    "Email: " + (data.email || "Not provided"),
+    "City/Country: " + data.city,
+    "Age: " + (data.age || "Not provided"),
+    "",
+    "Mobile Brand: " + (data.mobileBrand || "Not provided"),
+    "Mobile Model: " + data.mobileModel,
+    "Video Quality: " + (data.videoQuality || "Not specified"),
+    "Storage: " + (data.storage || "Not specified"),
+    "",
+    "Video Categories: " + (categories.join(", ") || "Not specified"),
+    "Other Videos: " + (data.otherVideos || "None"),
+    "",
+    "Daily Availability: " + data.dailyHours + " hours",
+    "Days per Week: " + (data.daysPerWeek || "Not specified"),
+    "Videos per Day: " + (data.videosPerDay || "Not specified"),
+    "Experience: " + (data.experience || "Not specified"),
+    "Agreed to $2/hour: " + (fd.get("rateAgreement") ? "Yes" : "No"),
+    "Consent: " + (fd.get("consent") ? "Yes" : "No")
+  ].join("\n");
+
+  const whatsappURL =
+    "https://wa.me/923028886048?text=" + encodeURIComponent(message);
+
+  statusBox.textContent = "Opening WhatsApp...";
+
+  window.location.href = whatsappURL;
 });
 </script>
+  
 </body>
   </html>
   
